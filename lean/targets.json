@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "caacce93f1c5e034ad39c026946bc37ceb392af65a3b06516f5c52386ed088a7",
       "source": {
-        "revision": "b848d168ebfe5f7cf7f6f60b48dfdfb20f907e18",
+        "revision": "fc4b6b397b7342d0f4c3c925de6f66b8ca6cedee",
         "path": "README.md",
-        "sha256": "2ae38468bc16a1c1cfe005c3763bdae7e435459cbef2a786cd348dcceb6c41c5",
+        "sha256": "ba889eda464185c2de9ee4578441ced692a2e3751808fa7473794e8f9c2e3021",
         "authors": [
           "Xinru Jiang",
           "Yangbiao Zhou"
