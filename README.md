@@ -17,6 +17,25 @@ Write $c(G)$ for the number of connected components, including isolated vertices
 $$h_G^*(z)=(1-z)^{r+1}\sum_{m\ge 0}L_G(m)z^m.$$
 Coefficients above the degree of the numerator are zero.
 
+## Source attribution
+
+Authors: Xinru Jiang, Yangbiao Zhou
+
+Location: Section 4, Problem 4, printed page 22, log-concavity subquestion.
+
+Jiang and Zhou posed the question. Their Theorem 1.3 states integer decomposition and unimodality for simple graphs and two coefficient-sum inequalities for bridgeless simple graphs. Beck, Jochemko and McCullough proved real-rootedness for all lattice zonotope Ehrhart numerators. Newton’s inequalities give an affirmative answer for graphical zonotopes.
+
+Previous manuscript commit: `b848d168ebfe5f7cf7f6f60b48dfdfb20f907e18`
+
+## 中文题名
+
+图带形多面体的埃尔哈特分子系数的对数凹性
+
+## 中文题面
+
+每个图带形多面体 $Z_G$ 的埃尔哈特分子 $h_G^*(z)$ 的系数都具有对数凹性吗？写成 $h_G^*(z)=\sum_{i=0}^{r}h_i^*z^i$，其中 $r=\dim Z_G$。所问的命题是
+$$h_{i-1}^* h_{i+1}^* \le (h_i^*)^2 \qquad (1\le i<r).$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
