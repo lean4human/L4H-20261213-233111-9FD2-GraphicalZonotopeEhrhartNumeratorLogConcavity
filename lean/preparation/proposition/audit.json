@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex set and graphs with no ordinary edges are allowed. Diagonal entries and the opposite orientations play no role in the coordinate sums.",
+      "clause": "finite-undirected-graph",
+      "conclusion": "The implication tests the inequality for every multiplicity table compatible with its support, allowing arbitrary positive weights on all supported pairs.",
+      "definitions": "A finite vertex set is represented by a finite ordinal. The simple graph records the support of the multigraph after ignoring loops.",
+      "dependencies": "The correspondence uses finite vertex relabeling and the symmetry of simple graph adjacency. Real edge parameters are introduced only in the lattice count.",
+      "hypotheses": "For each increasing pair, a table entry is positive exactly when the support graph joins the vertices. Every finite undirected multigraph has such a representation.",
+      "nonvacuity": "Any choice of simple support has an admissible table by assigning weight one to its edges and zero to its other increasing pairs.",
+      "quantifiers": "The universal binders range over every natural vertex count, every simple support on that finite vertex set, and every natural-valued table of edge multiplicities.",
+      "scope_and_credit": "The full finite undirected graph convention is defined on Jiang and Zhou’s printed page two and is inherited by their log-concavity question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero dilation every contributing interval is a point. Diagonal loops contribute the origin under the paper’s convention, and an empty sum yields the single zero tuple.",
+      "clause": "edge-segments",
+      "conclusion": "The nested finite sums give precisely the Minkowski sum of the scaled segments. Repeated copies of the same segment sum to its multiplicity times that segment.",
+      "definitions": "The two endpoint coordinates of a pair are the dilated multiplicity minus its parameter and the parameter itself, describing the entire scaled segment.",
+      "dependencies": "The representation uses equality coordinate by coordinate and the fact that the Minkowski sum of repeated copies of a convex segment is a scalar multiple.",
+      "hypotheses": "The interval bounds allow all real convex combinations, as required for each Minkowski summand. A non-edge has weight zero and therefore parameter zero.",
+      "nonvacuity": "The parameter family identically zero is feasible for every graph and dilation. For a positively weighted edge at positive dilation the parameter may vary across its segment.",
+      "quantifiers": "For each dilation and lattice tuple the formula uses one simultaneous family of real parameters, with one contributing parameter per increasing vertex pair.",
+      "scope_and_credit": "The edge-segment definition with loops and parallel edges comes from Jiang and Zhou’s Section 1. The later use of a real-rootedness theorem leaves this definition intact.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each isolated vertex contributes one vertex and one component. Edgeless graphs, including the empty graph, have dimension zero.",
+      "clause": "affine-dimension",
+      "conclusion": "The dimension is the vertex count less the number of connected components, since a spanning tree in each component contributes one fewer direction than vertices.",
+      "definitions": "Each ordinary edge contributes the direction given by the difference of distinct endpoint unit vectors. A spanning forest gives a basis for their span.",
+      "dependencies": "The component count is that of the simple support and never exceeds the vertex count. Natural subtraction therefore agrees with ordinary integer subtraction here.",
+      "hypotheses": "A positive multiplicity leaves an edge direction present, and a zero multiplicity contributes a point. The support graph therefore supplies every direction needed for the dimension.",
+      "nonvacuity": "The path on three vertices has one component and two independent segment directions, so the index test can be active.",
+      "quantifiers": "The rank is computed for every finite support graph satisfying the multiplicity hypothesis, before the target quantifies over coefficient indices.",
+      "scope_and_credit": "The dimension identity is stated on printed page three, including in Theorem 1.2. The target uses it with the support convention from printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate sums are bounded for every fixed dilation, so there are finitely many lattice tuples. At dilation zero the unique tuple is the origin.",
+      "clause": "lattice-point-count",
+      "conclusion": "Cardinality counts each distinct tuple once even if several real parameter families describe the same point. This gives the manuscript’s lattice-point enumerator.",
+      "definitions": "The subtype contains a lattice tuple exactly when its real coordinate image is given by the sum of the dilated edge contributions.",
+      "dependencies": "The use of natural cardinality is justified by boundedness in finitely many coordinates. Relabeling the finite vertex set permutes the ambient lattice coordinates.",
+      "hypotheses": "A lattice point need only admit a real parameterization. Requiring integral parameters here would impose an additional condition on the original counting definition.",
+      "nonvacuity": "Choosing all parameters zero gives a lattice vertex with integer coordinates in every dilation. A single ordinary edge with weight one gives one more lattice point than the dilation factor.",
+      "quantifiers": "Every nonnegative integer dilation is available through the natural number parameter. The counted objects are all integral tuples admitting real segment parameters.",
+      "scope_and_credit": "Printed page one defines the Ehrhart lattice-point enumerator and printed page two applies it to graphical zonotopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is the count at dilation zero, which is one. Binomial terms beyond dimension plus one and numerator coefficients beyond its degree vanish.",
+      "clause": "ehrhart-numerator",
+      "conclusion": "The extracted integer coefficient equals the Ehrhart numerator coefficient with the manuscript’s degree bound. The signed terms implement the usual binomial expansion.",
+      "definitions": "The signed binomial sum is coefficient extraction after multiplying the Ehrhart series by one minus the series variable raised to dimension plus one.",
+      "dependencies": "The extraction uses the Ehrhart series identity from printed page one and the affine dimension from printed page three. The target computes the convolution using binomial coefficients.",
+      "hypotheses": "The summation range ends at the requested coefficient index. Thus the dilation index obtained by natural subtraction is nonnegative and agrees with series multiplication.",
+      "nonvacuity": "A one-point zonotope has constant numerator one. A path with three vertices has a numerator with a positive linear coefficient and a zero coefficient in degree two.",
+      "quantifiers": "The coefficient construction accepts every natural index and rank. The final target calls it at the three consecutive indices up to the geometric rank.",
+      "scope_and_credit": "The Ehrhart series and numerator are standard objects adopted by Jiang and Zhou. No unrelated coefficient-sum property from their Theorem 1.3 is needed for this identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ranks below two give no adjacent triple. A triple extending past the polynomial’s degree with zero padding satisfies the inequality because the product then has a zero factor.",
+      "clause": "adjacent-coefficient-inequality",
+      "conclusion": "Both versions place the product of the two neighboring coefficients on the left and the square of the central coefficient on the right of a weak inequality.",
+      "definitions": "Each of the three terms uses the same signed convolution for the same graph and rank. Its indices select the preceding coefficient, the central coefficient, and the following coefficient.",
+      "dependencies": "For the known written implication, the endpoints are integral and the zonotope can be translated by a lattice vector to a sum of generator segments. Real-rootedness and Newton’s inequalities apply to its nonnegative coefficients.",
+      "hypotheses": "The clause assumes the support compatibility and the displayed index bound. The graph is allowed to be disconnected, and no degree equality or symmetry assumption is imposed.",
+      "nonvacuity": "For the three-vertex path the rank is two, so the lower neighbor index zero is tested. The indexed inequality then involves the constant, linear and quadratic coefficients.",
+      "quantifiers": "The manuscript ranges over every internal index from one up to but excluding the dimension. The target uses the lower neighbor as index, so adding one gives exactly those internal indices.",
+      "scope_and_credit": "The clause answers only the log-concavity part expressly proposed by Jiang and Zhou. The full-domain affirmative implication comes from the lattice zonotope result of Beck, Jochemko and McCullough, together with Newton’s inequalities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d25504d61fbd6c8f190943e582d74c32b565f99781ab832010d67251367d19b6",
+  "repository": "lean4human/L4H-20261213-233111-9FD2-GraphicalZonotopeEhrhartNumeratorLogConcavity",
+  "reviewer_operation": "site-review-taQwcOUSCPC2bozmAzd-V6KvLTi-S7i22YJDG4hd7vs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages one through three define the count, graphical zonotope, rank and Ehrhart numerator. Section 4, Problem 4, printed page 22, explicitly asks about log-concavity and gamma positivity. This target selects the separately answerable log-concavity clause, preserves the graph and lattice domains, and checks every internal coefficient with the original inequality direction. The six anchored clauses account for its objects, index range, boundary cases and conclusion.",
+  "source_digest": "ba889eda464185c2de9ee4578441ced692a2e3751808fa7473794e8f9c2e3021",
+  "target_id": "proposition"
+}

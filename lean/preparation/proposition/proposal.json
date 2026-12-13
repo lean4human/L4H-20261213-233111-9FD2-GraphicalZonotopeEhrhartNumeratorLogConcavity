@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite undirected graph, with parallel edges and loops allowed. Each edge between distinct vertices $u$ and $v$ contributes the segment $[e_u,e_v]$, where $e_v$ is the coordinate unit vector at $v$. The Minkowski sum of the contributions is $Z_G$. Parallel edges contribute repeated copies of the segment. A loop contributes the origin, and the empty sum is the singleton origin.",
+      "id": "finite-undirected-graph",
+      "lean_fragment": "\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (multiplicity : Fin n → Fin n → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a finite undirected graph, with parallel edges and loops allowed. Each edge between distinct vertices $u$ and $v$ contributes the segment $[e_u,e_v]$, where $e_v$ is the coordinate unit vector at $v$. The Minkowski sum of the contributions is $Z_G$. Parallel edges contribute repeated copies of the segment. A loop contributes the origin, and the empty sum is the singleton origin.",
+      "id": "edge-segments",
+      "lean_fragment": "    (multiplicity : Fin n → Fin n → ℕ) (m : ℕ) : ℕ :=\n  Nat.card {x : Fin n → ℤ |\n    ∃ t : Fin n → Fin n → ℝ,\n      (∀ u v, 0 ≤ t u v ∧ t u v ≤ (m : ℝ) * (multiplicity u v : ℝ)) ∧\n      ∀ w, (x w : ℝ) =\n        ∑ u : Fin n, ∑ v : Fin n,\n          if u < v then\n            (if w = u then (m : ℝ) * (multiplicity u v : ℝ) - t u v else 0) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $c(G)$ for the number of connected components, including isolated vertices, and $r=|V(G)|-c(G)$. For $m\\ge 0$ let $L_G(m)=\\#(mZ_G\\cap\\mathbb{Z}^{V(G)})$. The coefficients are defined by the Ehrhart numerator identity",
+      "id": "affine-dimension",
+      "lean_fragment": "\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (multiplicity : Fin n → Fin n → ℕ),\n    (∀ u v, u < v → (0 < multiplicity u v ↔ G.Adj u v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $c(G)$ for the number of connected components, including isolated vertices, and $r=|V(G)|-c(G)$. For $m\\ge 0$ let $L_G(m)=\\#(mZ_G\\cap\\mathbb{Z}^{V(G)})$. The coefficients are defined by the Ehrhart numerator identity",
+      "id": "lattice-point-count",
+      "lean_fragment": "private noncomputable def jiangZhouLatticeCount {n : ℕ}\n    (multiplicity : Fin n → Fin n → ℕ) (m : ℕ) : ℕ :=\n  Nat.card {x : Fin n → ℤ |\n    ∃ t : Fin n → Fin n → ℝ,\n      (∀ u v, 0 ≤ t u v ∧ t u v ≤ (m : ℝ) * (multiplicity u v : ℝ)) ∧\n      ∀ w, (x w : ℝ) =\n        ∑ u : Fin n, ∑ v : Fin n,\n          if u < v then\n            (if w = u then (m : ℝ) * (multiplicity u v : ℝ) - t u v else 0) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $c(G)$ for the number of connected components, including isolated vertices, and $r=|V(G)|-c(G)$. For $m\\ge 0$ let $L_G(m)=\\#(mZ_G\\cap\\mathbb{Z}^{V(G)})$. The coefficients are defined by the Ehrhart numerator identity\n$$h_G^*(z)=(1-z)^{r+1}\\sum_{m\\ge 0}L_G(m)z^m.$$\nCoefficients above the degree of the numerator are zero.",
+      "id": "ehrhart-numerator",
+      "lean_fragment": "          else 0}\n\nprivate noncomputable def jiangZhouHStarCoeff {n : ℕ}\n    (multiplicity : Fin n → Fin n → ℕ) (r j : ℕ) : ℤ :=\n  ∑ k ∈ Finset.range (j + 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are the coefficients of the Ehrhart numerator $h_G^*(z)$ of every graphical zonotope $Z_G$ log-concave? Writing $h_G^*(z)=\\sum_{i=0}^{r}h_i^*z^i$ with $r=\\dim Z_G$, the claim is\n$$h_{i-1}^* h_{i+1}^* \\le (h_i^*)^2 \\qquad (1\\le i<r).$$",
+      "id": "adjacent-coefficient-inequality",
+      "lean_fragment": "    let r := n - Nat.card G.ConnectedComponent\n    ∀ j : ℕ, j + 2 ≤ r →\n      jiangZhouHStarCoeff multiplicity r j * jiangZhouHStarCoeff multiplicity r (j + 2) ≤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc4b6b397b7342d0f4c3c925de6f66b8ca6cedee",
+  "reading": {
+    "en": {
+      "contribution": "The target counts lattice points using the bounded segment parameters for each pair of vertices, then extracts the Ehrhart numerator by signed binomial convolution. It states every adjacent coefficient inequality for the full graph class in the source.",
+      "credit": "Xinru Jiang and Yangbiao Zhou posed the question. Matthias Beck, Katharina Jochemko and Emily McCullough proved real-rootedness for lattice zonotope Ehrhart numerators. Newton’s inequalities yield an affirmative answer to the log-concavity question.",
+      "motivation": "Jiang and Zhou ask whether adjacent coefficients of the Ehrhart numerator obey log-concavity for every graphical zonotope. The coefficients encode lattice-point counts in integer dilates.",
+      "statement": "Are the coefficients of the Ehrhart numerator $h_G^*(z)$ of every graphical zonotope $Z_G$ log-concave? Writing $h_G^*(z)=\\sum_{i=0}^{r}h_i^*z^i$ with $r=\\dim Z_G$, the claim is\n$$h_{i-1}^* h_{i+1}^* \\le (h_i^*)^2 \\qquad (1\\le i<r).$$",
+      "title": "Log-concavity of Ehrhart numerator coefficients of graphical zonotopes"
+    },
+    "zh": {
+      "contribution": "冻结命题用每对顶点的线段参数定义格点计数，通过带符号的二项式卷积提取埃尔哈特分子系数，并断言原文图类的全部相邻三项不等式。",
+      "credit": "Xinru Jiang 和 Yangbiao Zhou 提出原问。Matthias Beck、Katharina Jochemko 和 Emily McCullough 证明了格带形多面体的埃尔哈特分子具有实根性。由牛顿不等式可得对数凹性子问的肯定答案。",
+      "motivation": "Jiang 和 Zhou 问每个图带形多面体的埃尔哈特分子系数是否具有对数凹性。这些系数由各整数倍伸缩中的格点计数确定。",
+      "statement": "每个图带形多面体 $Z_G$ 的埃尔哈特分子 $h_G^*(z)$ 的系数都具有对数凹性吗？写成 $h_G^*(z)=\\sum_{i=0}^{r}h_i^*z^i$，其中 $r=\\dim Z_G$。所问的命题是\n$$h_{i-1}^* h_{i+1}^* \\le (h_i^*)^2 \\qquad (1\\le i<r).$$",
+      "title": "图带形多面体的埃尔哈特分子系数的对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-233111-9FD2-GraphicalZonotopeEhrhartNumeratorLogConcavity",
+  "review_scope": {
+    "boundary_cases": "A point results from the empty Minkowski sum and from loop-only graphs. Isolated vertices contribute to the component count. Ranks zero and one have no interior index. Coefficients past the numerator degree are zero.",
+    "correspondence": {
+      "conclusion": "For every internal coefficient, the product of its two neighbors is at most its square. Lean uses the index of the lower neighbor and the same non-strict direction.",
+      "correspondence": "Enumerate the vertices by a finite ordinal, combine repeated segments, and use one real interval per pair. Integer coordinate tuples in the resulting dilate give the same counts as the ambient integer lattice in the manuscript.",
+      "definitions": "Sections 1 and 4 use the graphical zonotope and its Ehrhart numerator. The source defines the degree bound by the affine dimension, and the target computes coefficients from the series using the same denominator.",
+      "hypotheses": "The source ranges over finite undirected graphs, with repeated edges, loops and empty edge sets covered by its conventions. Lean uses a simple graph as support and positive natural multiplicities for its edges.",
+      "reviewer": "site-review-taQwcOUSCPC2bozmAzd-V6KvLTi-S7i22YJDG4hd7vs",
+      "scope": "This target covers the log-concavity part of Problem 4 across its entire graph domain. The same sentence also asks about gamma positivity, which has its own mathematical conclusion.",
+      "source_statement": "Jiang and Zhou, arXiv preprint 2612.14165v1, Section 4, Problem 4, printed page 22, ask separately about log-concavity and gamma positivity. The manuscript states the log-concavity question."
+    },
+    "dependencies": "The target imports Mathlib and uses its finite sums, cardinality, graph components and binomial coefficients. The independent written implication uses real-rootedness for lattice zonotopes and Newton’s inequalities.",
+    "domains": "Finite undirected graphs, nonnegative integral dilations, real segment parameters, ambient integral coordinate tuples, and natural coefficient indices up to the dimension.",
+    "nonvacuity": "Any support graph admits multiplicities that equal one on its edges. The three-vertex path has rank two and a tested triple at the first internal index.",
+    "preparer": "site-publication-fc4b6b397b7342d0f4c3c925de6f66b8ca6cedee",
+    "reviewer": "site-review-taQwcOUSCPC2bozmAzd-V6KvLTi-S7i22YJDG4hd7vs",
+    "source_sha256": "ba889eda464185c2de9ee4578441ced692a2e3751808fa7473794e8f9c2e3021",
+    "target_digest": "caacce93f1c5e034ad39c026946bc37ceb392af65a3b06516f5c52386ed088a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xinru Jiang",
+      "Yangbiao Zhou"
+    ],
+    "locator": "Section 4, Problem 4, printed page 22, log-concavity subquestion.",
+    "path": "README.md",
+    "prior_credit": "Jiang and Zhou posed the question. Their Theorem 1.3 states integer decomposition and unimodality for simple graphs and two coefficient-sum inequalities for bridgeless simple graphs. Beck, Jochemko and McCullough proved real-rootedness for all lattice zonotope Ehrhart numerators. Newton’s inequalities give an affirmative answer for graphical zonotopes.",
+    "revision": "fc4b6b397b7342d0f4c3c925de6f66b8ca6cedee",
+    "sha256": "ba889eda464185c2de9ee4578441ced692a2e3751808fa7473794e8f9c2e3021"
+  },
+  "source_digest": "ba889eda464185c2de9ee4578441ced692a2e3751808fa7473794e8f9c2e3021",
+  "sources": {
+    "README.md": {
+      "sha256": "ba889eda464185c2de9ee4578441ced692a2e3751808fa7473794e8f9c2e3021"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate noncomputable def jiangZhouLatticeCount {n : ℕ}\n    (multiplicity : Fin n → Fin n → ℕ) (m : ℕ) : ℕ :=\n  Nat.card {x : Fin n → ℤ |\n    ∃ t : Fin n → Fin n → ℝ,\n      (∀ u v, 0 ≤ t u v ∧ t u v ≤ (m : ℝ) * (multiplicity u v : ℝ)) ∧\n      ∀ w, (x w : ℝ) =\n        ∑ u : Fin n, ∑ v : Fin n,\n          if u < v then\n            (if w = u then (m : ℝ) * (multiplicity u v : ℝ) - t u v else 0) +\n              (if w = v then t u v else 0)\n          else 0}\n\nprivate noncomputable def jiangZhouHStarCoeff {n : ℕ}\n    (multiplicity : Fin n → Fin n → ℕ) (r j : ℕ) : ℤ :=\n  ∑ k ∈ Finset.range (j + 1),\n    (-1 : ℤ) ^ k * (Nat.choose (r + 1) k : ℤ) *\n      (jiangZhouLatticeCount multiplicity (j - k) : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (multiplicity : Fin n → Fin n → ℕ),\n    (∀ u v, u < v → (0 < multiplicity u v ↔ G.Adj u v)) →\n    let r := n - Nat.card G.ConnectedComponent\n    ∀ j : ℕ, j + 2 ≤ r →\n      jiangZhouHStarCoeff multiplicity r j * jiangZhouHStarCoeff multiplicity r (j + 2) ≤\n        (jiangZhouHStarCoeff multiplicity r (j + 1)) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "caacce93f1c5e034ad39c026946bc37ceb392af65a3b06516f5c52386ed088a7"
+  },
+  "target_id": "proposition"
+}
