@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "caacce93f1c5e034ad39c026946bc37ceb392af65a3b06516f5c52386ed088a7",
-      "source": {
-        "revision": "fc4b6b397b7342d0f4c3c925de6f66b8ca6cedee",
-        "path": "README.md",
-        "sha256": "ba889eda464185c2de9ee4578441ced692a2e3751808fa7473794e8f9c2e3021",
-        "authors": [
-          "Xinru Jiang",
-          "Yangbiao Zhou"
-        ],
-        "locator": "Section 4, Problem 4, printed page 22, log-concavity subquestion.",
-        "prior_credit": "Jiang and Zhou posed the question. Their Theorem 1.3 states integer decomposition and unimodality for simple graphs and two coefficient-sum inequalities for bridgeless simple graphs. Beck, Jochemko and McCullough proved real-rootedness for all lattice zonotope Ehrhart numerators. Newton’s inequalities give an affirmative answer for graphical zonotopes."
-      },
       "reading": {
         "en": {
           "statement": "Are the coefficients of the Ehrhart numerator $h_G^*(z)$ of every graphical zonotope $Z_G$ log-concave? Writing $h_G^*(z)=\\sum_{i=0}^{r}h_i^*z^i$ with $r=\\dim Z_G$, the claim is\n$$h_{i-1}^* h_{i+1}^* \\le (h_i^*)^2 \\qquad (1\\le i<r).$$",
@@ -36,7 +23,44 @@
           "title": "图带形多面体的埃尔哈特分子系数的对数凹性",
           "value": "相邻系数不等式把原问表述为对图带形多面体各整数倍伸缩中格点计数的统一比较。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A point results from the empty Minkowski sum and from loop-only graphs. Isolated vertices contribute to the component count. Ranks zero and one have no interior index. Coefficients past the numerator degree are zero.",
+        "correspondence": {
+          "conclusion": "For every internal coefficient, the product of its two neighbors is at most its square. Lean uses the index of the lower neighbor and the same non-strict direction.",
+          "correspondence": "Enumerate the vertices by a finite ordinal, combine repeated segments, and use one real interval per pair. Integer coordinate tuples in the resulting dilate give the same counts as the ambient integer lattice in the manuscript.",
+          "definitions": "Sections 1 and 4 use the graphical zonotope and its Ehrhart numerator. The source defines the degree bound by the affine dimension, and the target computes coefficients from the series using the same denominator.",
+          "hypotheses": "The source ranges over finite undirected graphs, with repeated edges, loops and empty edge sets covered by its conventions. Lean uses a simple graph as support and positive natural multiplicities for its edges.",
+          "reviewer": "site-review-taQwcOUSCPC2bozmAzd-V6KvLTi-S7i22YJDG4hd7vs",
+          "scope": "This target covers the log-concavity part of Problem 4 across its entire graph domain. The same sentence also asks about gamma positivity, which has its own mathematical conclusion.",
+          "source_statement": "Jiang and Zhou, arXiv preprint 2612.14165v1, Section 4, Problem 4, printed page 22, ask separately about log-concavity and gamma positivity. The manuscript states the log-concavity question."
+        },
+        "dependencies": "The target imports Mathlib and uses its finite sums, cardinality, graph components and binomial coefficients. The independent written implication uses real-rootedness for lattice zonotopes and Newton’s inequalities.",
+        "domains": "Finite undirected graphs, nonnegative integral dilations, real segment parameters, ambient integral coordinate tuples, and natural coefficient indices up to the dimension.",
+        "evidence": {
+          "audit_sha256": "d492f82b4e3cfcfeb90e3e988dda719889237a1848cb1d77da3c291c29fe077c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d25504d61fbd6c8f190943e582d74c32b565f99781ab832010d67251367d19b6"
+        },
+        "nonvacuity": "Any support graph admits multiplicities that equal one on its edges. The three-vertex path has rank two and a tested triple at the first internal index.",
+        "preparer": "site-publication-fc4b6b397b7342d0f4c3c925de6f66b8ca6cedee",
+        "reviewer": "site-review-taQwcOUSCPC2bozmAzd-V6KvLTi-S7i22YJDG4hd7vs",
+        "source_sha256": "ba889eda464185c2de9ee4578441ced692a2e3751808fa7473794e8f9c2e3021",
+        "target_digest": "caacce93f1c5e034ad39c026946bc37ceb392af65a3b06516f5c52386ed088a7"
+      },
+      "source": {
+        "authors": [
+          "Xinru Jiang",
+          "Yangbiao Zhou"
+        ],
+        "locator": "Section 4, Problem 4, printed page 22, log-concavity subquestion.",
+        "path": "README.md",
+        "prior_credit": "Jiang and Zhou posed the question. Their Theorem 1.3 states integer decomposition and unimodality for simple graphs and two coefficient-sum inequalities for bridgeless simple graphs. Beck, Jochemko and McCullough proved real-rootedness for all lattice zonotope Ehrhart numerators. Newton’s inequalities give an affirmative answer for graphical zonotopes.",
+        "revision": "fc4b6b397b7342d0f4c3c925de6f66b8ca6cedee",
+        "sha256": "ba889eda464185c2de9ee4578441ced692a2e3751808fa7473794e8f9c2e3021"
+      },
+      "state": "ready",
+      "target_digest": "caacce93f1c5e034ad39c026946bc37ceb392af65a3b06516f5c52386ed088a7"
     }
   }
 }
